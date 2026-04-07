@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Twoje Zwierzątko - <%= pet.name %></title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .stats { margin: 20px auto; width: 300px; text-align: left; background: #f0f0f0; padding: 15px; border-radius: 10px; }
+        .stat-bar { background: #ddd; height: 20px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+        .stat-fill { background: #4caf50; height: 100%; transition: width 0.3s; }
+        .buttons { margin-top: 20px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 5px; cursor: pointer; }
+        .logout { margin-top: 30px; display: inline-block; color: red; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Opiekuj się: <%= pet.name %></h1>
+
+    <div class="stats">
+        <p>Głód: <%= pet.hunger %>%</p>
+        <div class="stat-bar"><div class="stat-fill"></div></div>
+        
+        <p>Energia: <%= pet.energy %>%</p>
+        <div class="stat-bar"><div class="stat-fill"></div></div>
+        
+        <p>Zmęczenie: <%= pet.fatigue %>%</p>
+        <div class="stat-bar"><div class="stat-fill"></div></div>
+    </div>
+
+    <div class="buttons">
+        <form action="/pet/interact" method="POST" style="display: inline;">
+            <button type="submit" name="action" value="feed">Nakarm 🍎</button>
+            <button type="submit" name="action" value="play">Baw się 🧸</button>
+            <button type="submit" name="action" value="sleep">Śpij 💤</button>
+        </form>
+    </div>
+
+    <br>
+    <a href="/auth/login" class="logout">Wyloguj (Powrót do logowania)</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zaloguj się - Pić jeść spać</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .form-container { margin: 20px auto; width: 300px; text-align: left; background: #f0f0f0; padding: 25px; border-radius: 10px; }
+        input { display: block; width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box; }
+        button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; background-color: #4caf50; color: white; border: none; border-radius: 5px; width: 100%; }
+        button:hover { background-color: #45a049; }
+        .link { margin-top: 20px; display: block; text-align: center; color: #4caf50; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Zaloguj się</h1>
+    <div class="form-container">
+        <form method="post" action="/auth/login">
+            <label for="username">Nazwa użytkownika</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Hasło</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Zaloguj</button>
+        </form>
+        <a href="/auth/register" class="link">Nie masz konta? Zarejestruj się</a>
+    </div>
+</body>
+</html>

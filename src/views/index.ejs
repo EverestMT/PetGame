@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Pić jeść spać</title>
+</head>
+<body>
+    <h1>Employees</h1>
+
+    <a href="/add">Add employee</a>
+    <ul>
+        <%employees.forEach(emp => { %>
+            <li>
+            <a href="/pet/<%=emp._id%>">
+                <%= emp.name %>
+            </a>
+            <form action="/delete/<%= emp._id %>" method="post" style="display: inline;">
+                <button>delete</button>
+            </form>
+            </li>
+        <%})%>
+    </ul>
+
+</body>
+</html>
